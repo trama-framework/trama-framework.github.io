@@ -4,6 +4,9 @@ import lockupLight from '../../brand/logo/lockup-on-light.svg?raw';
 
 import { homePath, languages, messages, paths, type Lang, type PageId } from '../i18n';
 
+// The documentation is a site of its own. The website only links to it.
+const documentationUrl = 'https://trama-framework.github.io/docs/';
+
 interface Props {
   lang: Lang;
   page: PageId;
@@ -27,6 +30,9 @@ const planned = t.planned;
         <li>
           <a class="page" href={paths.why[lang]} aria-current={page === 'why' ? 'page' : undefined}>{t.why}</a>
         </li>
+        <li>
+          <a class="page" href={documentationUrl}>{t.docs}</a>
+        </li>
         {
           planned.map((name) => (
             <li>
@@ -46,6 +52,9 @@ const planned = t.planned;
       <ul>
         <li>
           <a class="page" href={paths.why[lang]} aria-current={page === 'why' ? 'page' : undefined}>{t.why}</a>
+        </li>
+        <li>
+          <a class="page" href={documentationUrl}>{t.docs}</a>
         </li>
         {
           planned.map((name) => (

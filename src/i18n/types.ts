@@ -16,6 +16,8 @@ export interface Messages {
     navLabel: string;
     /** The page that exists besides the home page, and the ones planned and not written yet. */
     why: string;
+    /** The link to the documentation, which is a site of its own. */
+    docs: string;
     planned: string[];
     menu: string;
     soon: string;
