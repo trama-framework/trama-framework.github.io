@@ -30,7 +30,7 @@ export const ptBR: Messages = {
     what: 'Um framework PHP para painéis administrativos. Parte do Filament e foi pensado para projetos corporativos, de vida longa, mantidos por vários times.',
     seeCode: 'Ver uma página em código',
     costs: 'O que custa',
-    status: 'O design vem primeiro. Ainda não há nada para instalar.',
+    status: 'O design vem primeiro. A primeira versão, a 0.1.0, já saiu.',
     statusLink: 'Em que pé está',
     saveTitle: 'Um salvamento, do início ao fim',
     panel: 'Painel',

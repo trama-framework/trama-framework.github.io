@@ -24,7 +24,7 @@ export const en: Messages = {
     what: 'A PHP framework for admin panels. It starts from Filament, for projects that are corporate, long-lived and worked on by several teams.',
     seeCode: 'See a page in code',
     costs: 'What it costs',
-    status: 'Design first. There is nothing to install yet.',
+    status: 'Design first. The first version, 0.1.0, is out.',
     statusLink: 'Where things stand',
     saveTitle: 'One save, start to finish',
     panel: 'Panel',
