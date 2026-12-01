@@ -1,0 +1,22 @@
+---
+// A single row of the weave, tile after tile, each turned against its neighbour.
+---
+
+<svg class="weft" width="100%" height="16" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="weft-row" width="40" height="16" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="16" height="6"></rect>
+      <rect x="0" y="10" width="16" height="6"></rect>
+      <rect x="20" y="0" width="6" height="16"></rect>
+      <rect x="30" y="0" width="6" height="16"></rect>
+    </pattern>
+  </defs>
+  <rect width="100%" height="16" fill="url(#weft-row)"></rect>
+</svg>
+
+<style>
+  .weft {
+    display: block;
+    fill: var(--trama-text);
+  }
+</style>

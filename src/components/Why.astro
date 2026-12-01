@@ -1,0 +1,579 @@
+---
+import Base from '../layouts/Base.astro';
+import Tile from './Tile.astro';
+import Example from './Example.astro';
+import { homePath, messages, whyMessages, type Lang } from '../i18n';
+import { rows } from '../data/comparison';
+
+// The "Why Trama" page, in one language. The words are in src/i18n/why.*.ts and the code of
+// both sides, with its references, in src/data/comparison.ts.
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = whyMessages[lang];
+const scroll = messages[lang].page.scrollHint;
+
+const points = rows.map((row, index) => {
+  const text = t.rows[row.id];
+  if (!text) throw new Error(`The point "${row.id}" has no text for "${lang}". Revise src/i18n/.`);
+  return { ...row, text, number: index + 1 };
+});
+---
+
+<Base lang={lang} page="why" meta={t.meta}>
+  <section class="opening">
+    <div class="wrap opening-grid">
+      <div>
+        <h1>{t.title}</h1>
+        <p class="lead">{t.lead}</p>
+        <p class="second muted">{t.second}</p>
+      </div>
+      <aside class="honest">
+        <h2>
+          <Tile />
+          <span>{t.honest.title}</span>
+        </h2>
+        {t.honest.text.map((paragraph) => <p>{paragraph}</p>)}
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="index-title">
+    <div class="wrap">
+      <div class="section-head">
+        <Tile turn />
+        <h2 id="index-title">{t.index.title}</h2>
+        <div class="reading muted">
+          {t.reading.text.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+
+      <ol class="index">
+        <li class="index-head" aria-hidden="true">
+          <span>{t.index.subject}</span>
+          <span>{t.index.filament}</span>
+          <span>{t.index.trama}</span>
+        </li>
+        {
+          points.map((point) => (
+            <li>
+              <a href={`#${point.id}`}>
+                <span class="subject">
+                  <span class="number">{point.number}</span>
+                  {point.text.subject}
+                </span>
+                <span class="answer">
+                  <span class="who">{t.index.filament}</span>
+                  {point.text.inFilament}
+                </span>
+                <span class="answer">
+                  <span class="who">{t.index.trama}</span>
+                  {point.text.inTrama}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  {
+    points.map((point) => (
+      <section class="section point" id={point.id} aria-labelledby={`${point.id}-title`}>
+        <div class="wrap">
+          <header class="point-head">
+            <p class="number">
+              <Tile turn={point.number % 2 === 0} />
+              <span>
+                {point.number} / {points.length}
+              </span>
+            </p>
+            <h2 id={`${point.id}-title`}>{point.text.subject}</h2>
+            <p class="matters">
+              <span class="label">{t.labels.matters}</span>
+              {point.text.matters}
+            </p>
+          </header>
+
+          <div class="pair">
+            <div class="side filament">
+              <h3>
+                <span class="chip">{t.labels.filament}</span>
+              </h3>
+              {point.text.filament.map((paragraph) => <p>{paragraph}</p>)}
+              {point.filament.examples.map((example) => (
+                <Example example={example} excerptLabel={t.labels.excerpt} regionLabel={t.labels.filament} scrollLabel={scroll} />
+              ))}
+              {point.filament.examples.length === 0 && <p class="no-code">{t.labels.noCode}</p>}
+              {point.filament.references.length > 0 && (
+                <div class="from">
+                  <span class="label">{t.labels.copiedFrom}</span>
+                  <ul>
+                    {point.filament.references.map((reference) => (
+                      <li>
+                        <a href={reference.url} rel="noopener">
+                          {reference.path}
+                        </a>
+                        <span class="muted">{reference.where}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+
+            <div class="side trama">
+              <h3>
+                <span class="chip">{t.labels.trama}</span>
+              </h3>
+              {point.text.trama.map((paragraph) => <p>{paragraph}</p>)}
+              {point.trama.examples.map((example) => (
+                <Example example={example} excerptLabel={t.labels.excerpt} regionLabel={t.labels.trama} scrollLabel={scroll} />
+              ))}
+            </div>
+          </div>
+
+          <dl class="notes">
+            <div>
+              <dt>{t.labels.otherWay}</dt>
+              <dd>{point.text.otherWay}</dd>
+            </div>
+            <div>
+              <dt>{t.labels.cost}</dt>
+              <dd>{point.text.cost}</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="closing">
+    <div class="wrap">
+      <Tile />
+      <h2>{t.closing.title}</h2>
+      {t.closing.text.map((paragraph) => <p>{paragraph}</p>)}
+      <p>
+        <a class="button" href={`${homePath[lang]}#costs`}>{t.closing.link}</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+  // Say that an example scrolls sideways only when it really does.
+  (function () {
+    var examples = document.querySelectorAll('.example');
+    function measure() {
+      examples.forEach(function (example) {
+        var scroll = example.querySelector('.scroll');
+        example.querySelector('[data-sideways]').hidden = scroll.scrollWidth <= scroll.clientWidth + 1;
+      });
+    }
+    measure();
+    window.addEventListener('resize', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  })();
+</script>
+
+<style>
+  /* Opening */
+  .opening {
+    padding-block: 56px 64px;
+  }
+
+  .opening-grid {
+    display: grid;
+    gap: 40px;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 1rem + 6.4vw, 5rem);
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+    margin-bottom: 28px;
+  }
+
+  .opening .lead {
+    max-width: 34ch;
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.625rem);
+    line-height: 1.35;
+    font-weight: 600;
+  }
+
+  .second {
+    max-width: 56ch;
+    margin-top: 16px;
+  }
+
+  /* The honest note: a design is being compared with a product. */
+  .honest {
+    align-self: end;
+    display: grid;
+    gap: 12px;
+    padding: 24px;
+    border: 1px solid var(--strong-line);
+    background: var(--trama-surface);
+  }
+
+  .honest h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  .honest p {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .honest p + p {
+    color: var(--trama-text-muted);
+  }
+
+  @media (min-width: 1040px) {
+    .opening {
+      padding-block: 88px 96px;
+    }
+
+    .opening-grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      column-gap: 64px;
+    }
+  }
+
+  /* The index */
+  .reading {
+    display: grid;
+    gap: 12px;
+    font-size: 1rem;
+  }
+
+  .index {
+    border-top: 1px solid var(--trama-line);
+  }
+
+  .index li {
+    border-bottom: 1px solid var(--trama-line);
+  }
+
+  .index-head {
+    display: none;
+  }
+
+  .index a {
+    display: grid;
+    gap: 8px;
+    padding-block: 18px;
+    color: var(--trama-text);
+    text-decoration: none;
+    background: transparent;
+  }
+
+  .index a:hover .subject {
+    text-decoration: underline;
+    text-decoration-color: var(--trama-lime);
+    text-decoration-thickness: 0.2em;
+    text-underline-offset: 0.2em;
+  }
+
+  .index .subject {
+    display: flex;
+    gap: 14px;
+    font-family: var(--trama-font-display);
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+
+  .index .number {
+    min-width: 1.2em;
+    color: var(--trama-text-muted);
+    font-weight: 500;
+  }
+
+  .index .answer {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 8px;
+    padding-left: calc(1.2em + 14px);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--trama-text-muted);
+  }
+
+  .index .who {
+    font-family: var(--trama-font-display);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 2;
+  }
+
+  @media (min-width: 860px) {
+    .index li > a,
+    .index-head {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 4fr);
+      column-gap: 32px;
+      align-items: baseline;
+    }
+
+    .index-head {
+      padding-block: 12px;
+      color: var(--trama-text-muted);
+      font-family: var(--trama-font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .index .answer {
+      display: block;
+      padding-left: 0;
+      font-size: 1rem;
+    }
+
+    .index .who {
+      display: none;
+    }
+  }
+
+  /* One point of the comparison */
+  .point-head {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .point-head .number {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--trama-text-muted);
+    font-family: var(--trama-font-display);
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+
+  .point-head .number :global(.tile) {
+    color: var(--trama-text);
+  }
+
+  .matters {
+    display: grid;
+    gap: 6px;
+    max-width: 40ch;
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .matters .label {
+    color: var(--trama-text-muted);
+  }
+
+  @media (min-width: 960px) {
+    .point-head {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      column-gap: 64px;
+      align-items: end;
+      margin-bottom: 48px;
+    }
+
+    .point-head .number {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* The two sides. Side by side when there is room, one above the other on a phone. Each side
+     carries its name on top, so the pairing holds when they are stacked. */
+  .pair {
+    display: grid;
+    border: 1px solid var(--trama-line);
+  }
+
+  .side {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+    min-width: 0;
+    padding: 20px;
+  }
+
+  .side + .side {
+    border-top: 1px solid var(--trama-line);
+  }
+
+  .side h3 {
+    font-size: 0.8125rem;
+    line-height: 1;
+  }
+
+  .chip {
+    display: inline-block;
+    padding: 7px 10px;
+    border: 1px solid var(--strong-line);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* The Trama side is marked with the accent. Text on lime is always black. */
+  .trama .chip {
+    border-color: var(--trama-lime);
+    background: var(--trama-lime);
+    color: var(--trama-black);
+  }
+
+  :global([data-theme='light']) .trama .chip {
+    border-color: var(--trama-black);
+  }
+
+  .side p {
+    max-width: 62ch;
+    font-size: 0.9875rem;
+    line-height: 1.6;
+  }
+
+  .no-code {
+    padding: 14px 16px;
+    border: 1px dashed var(--trama-line);
+    color: var(--trama-text-muted);
+    font-family: var(--trama-font-display);
+    font-size: 0.8125rem;
+  }
+
+  .from {
+    display: grid;
+    gap: 8px;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  .from .label {
+    color: var(--trama-text-muted);
+  }
+
+  .from ul {
+    display: grid;
+    gap: 6px;
+  }
+
+  .from li {
+    display: grid;
+    gap: 2px;
+  }
+
+  .from a,
+  .from code {
+    font-family: var(--trama-font-code);
+    font-size: 0.78125rem;
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 960px) {
+    .pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .side {
+      padding: 28px;
+    }
+
+    .side + .side {
+      border-top: 0;
+      border-left: 1px solid var(--trama-line);
+    }
+  }
+
+  /* Under the two sides: the other way Filament offers, and what the Trama way costs. */
+  .notes {
+    display: grid;
+    border: 1px solid var(--trama-line);
+    border-top: 0;
+  }
+
+  .notes > div {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    padding: 20px;
+  }
+
+  .notes > div + div {
+    border-top: 1px solid var(--trama-line);
+  }
+
+  .notes dt {
+    font-family: var(--trama-font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--trama-text-muted);
+  }
+
+  .notes dd {
+    max-width: 62ch;
+    font-size: 0.9875rem;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 960px) {
+    .notes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .notes > div {
+      padding: 24px 28px;
+    }
+
+    .notes > div + div {
+      border-top: 0;
+      border-left: 1px solid var(--trama-line);
+    }
+  }
+
+  /* Closing: the one lime surface of the page. */
+  .closing {
+    padding-block: var(--section);
+    background: var(--trama-lime);
+    color: var(--trama-black);
+  }
+
+  .closing .wrap {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+  }
+
+  .closing h2 {
+    font-size: clamp(2rem, 1.2rem + 3.4vw, 3.75rem);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    max-width: 16ch;
+    margin-bottom: 8px;
+  }
+
+  .closing p {
+    max-width: 52ch;
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+
+  .closing .button,
+  .closing .button:hover {
+    margin-top: 12px;
+    border-color: var(--trama-black);
+    background: var(--trama-black);
+    color: var(--trama-bone);
+  }
+</style>

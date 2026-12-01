@@ -1,0 +1,63 @@
+---
+import '../../brand/tokens.css';
+import '../styles/site.css';
+import favicon from '../../brand/logo/favicon.svg?url';
+import monoFont from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
+import textFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+import { languages, messages, paths, type Lang, type PageId } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  /** Which page this is. It gives the address of the same page in the other language. */
+  page?: PageId;
+  /** The title and the description, when they are not the ones of the home page. */
+  meta?: { title: string; description: string };
+}
+const { lang, page = 'home' } = Astro.props;
+const t = messages[lang];
+const { title, description } = Astro.props.meta ?? t.meta;
+
+// Addresses of the same page in each language. They are absolute once the site has an address
+// (the `site` option of astro.config.mjs), and paths until then.
+const address = (path: string) => (Astro.site ? new URL(path, Astro.site).href : path);
+---
+
+<!doctype html>
+<html lang={t.htmlLang} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    {languages.map((item) => <link rel="alternate" hreflang={item.htmlLang} href={address(paths[page][item.lang])} />)}
+    <link rel="alternate" hreflang="x-default" href={address(paths[page].en)} />
+    <link rel="icon" type="image/svg+xml" href={favicon} />
+    <link rel="preload" as="font" type="font/woff2" href={monoFont} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={textFont} crossorigin />
+    <script is:inline>
+      // Dark is the default. A choice made with the button, or ?theme=light in the address, wins.
+      // The choice is kept under the key Starlight uses, so it carries over to the documentation.
+      (function () {
+        var asked = new URLSearchParams(location.search).get('theme');
+        var saved = null;
+        try {
+          saved = localStorage.getItem('starlight-theme');
+        } catch (error) {}
+        var theme = asked === 'light' || asked === 'dark' ? asked : saved === 'light' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.header.skip}</a>
+    <Header lang={lang} page={page} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

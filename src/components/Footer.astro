@@ -1,0 +1,138 @@
+---
+import lockupDark from '../../brand/logo/lockup.svg?raw';
+import lockupLight from '../../brand/logo/lockup-on-light.svg?raw';
+
+import { homePath, messages, paths, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = messages[lang].footer;
+const { planned, soon, why } = messages[lang].header;
+---
+
+<footer class="site-footer">
+  <div class="wrap grid">
+    <div class="about">
+      <div class="logo">
+        <span class="on-dark" set:html={lockupDark} />
+        <span class="on-light" set:html={lockupLight} />
+      </div>
+      <p class="muted">
+        <em>Trama</em>{' '}{t.name}
+      </p>
+    </div>
+
+    <div>
+      <h2 class="label">{t.pages}</h2>
+      <ul class="pages">
+        <li><a href={homePath[lang]}>{t.home}</a></li>
+        <li><a href={paths.why[lang]}>{why}</a></li>
+        {
+          planned.map((name) => (
+            <li class="muted">
+              {name} <small>{soon}</small>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="label">{t.builtBy}</h2>
+      <!-- The logo of the company goes here too, exactly as the company publishes it,
+           when its file is supplied. -->
+      <p class="company">Doutor Finanças</p>
+
+      <h2 class="label built-on">{t.builtOn}</h2>
+      <p class="muted">
+        {t.startsFrom.before}<a href="https://filamentphp.com" rel="noopener">{t.startsFrom.link}</a>{t.startsFrom.after}
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--trama-line);
+    padding-block: 56px 72px;
+    font-size: 0.9375rem;
+  }
+
+  .grid {
+    display: grid;
+    gap: 40px;
+  }
+
+  .logo {
+    margin-bottom: 20px;
+  }
+
+  .logo :global(svg) {
+    display: block;
+    width: auto;
+    height: 36px;
+  }
+
+  .on-light {
+    display: none;
+  }
+
+  :global([data-theme='light']) .on-light {
+    display: block;
+  }
+
+  :global([data-theme='light']) .on-dark {
+    display: none;
+  }
+
+  .about p {
+    max-width: 46ch;
+  }
+
+  h2 {
+    margin-bottom: 14px;
+    color: var(--trama-text-muted);
+  }
+
+  .built-on {
+    margin-top: 28px;
+  }
+
+  .pages {
+    display: grid;
+    gap: 8px;
+    font-family: var(--trama-font-display);
+    font-size: 0.875rem;
+  }
+
+  .pages li {
+    white-space: nowrap;
+  }
+
+  .pages small {
+    margin-left: 6px;
+    padding: 1px 5px;
+    border: 1px solid var(--trama-line);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .company {
+    margin: 0;
+    color: var(--trama-text);
+    font-family: var(--trama-font-display);
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  @media (min-width: 860px) {
+    .grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr);
+      column-gap: 64px;
+    }
+  }
+</style>

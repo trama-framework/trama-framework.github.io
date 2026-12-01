@@ -1,0 +1,25 @@
+---
+import { highlight } from '../lib/highlight';
+import type { Example } from '../data/comparison';
+
+// One code example: a bar that says where it is from, and the code. Dark in both themes.
+interface Props {
+  example: Example;
+  excerptLabel: string;
+  regionLabel: string;
+  scrollLabel: string;
+}
+const { example, excerptLabel, regionLabel, scrollLabel } = Astro.props;
+const html = await highlight(example.code, example.lang);
+---
+
+<figure class="code example">
+  <figcaption class="code-bar">
+    <span class="file">{example.file}</span>
+    <span class="tags">
+      {example.excerpt && <span class="tag">{excerptLabel}</span>}
+      <span class="sideways" data-sideways hidden>{scrollLabel}</span>
+    </span>
+  </figcaption>
+  <div class="scroll" tabindex="0" role="region" aria-label={`${regionLabel}: ${example.file}`} set:html={html} />
+</figure>

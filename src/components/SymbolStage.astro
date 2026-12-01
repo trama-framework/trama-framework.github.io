@@ -1,0 +1,154 @@
+---
+// The signature animation of the brand (brand/README.md, "Motion"): the five tiles of the symbol
+// drift, turn and come together into the T, hold, line up as one row of the weave, and come apart.
+//
+// Geometry from brand/tools/build.py: a 64 unit grid, tiles of 16 with two bars of 6 and a gap
+// of 4, one tile every 20 units starting at 4. The centre tile of the top row is the lime one.
+//
+// It is a background, large and faint. The assembled T hangs from the top edge of the opening,
+// against its left side: the top row shows only its lower part under the header, the left tile is
+// cut by the edge of the screen, and the stem runs down behind the text. It is never whole and
+// never in the middle, so it does not read as a second logo or as a third column.
+// Every tile, the lime one included, is faint enough for text to sit on it.
+type Place = [column: number, row: number, degrees: number];
+
+interface Tile {
+  id: string;
+  lime?: boolean;
+  loose: Place;
+  drift: Place;
+  symbol: Place;
+  weave: Place;
+}
+
+// Rotations only grow, and end one full turn after they start, so the loop has no jump.
+// In the weave the row hangs under the header: the three tiles of the top row turn where they
+// are, and the two of the stem swing up to continue the row.
+const tiles: Tile[] = [
+  { id: 'a', loose: [2.6, 1.7, -90], drift: [2.4, 1.9, -90], symbol: [0, 0, 0], weave: [0, 0, 180] },
+  { id: 'b', lime: true, loose: [3.6, 0.2, 0], drift: [3.3, 0.1, 0], symbol: [1, 0, 90], weave: [1, 0, 270] },
+  { id: 'c', loose: [4.9, 1.9, 90], drift: [4.7, 1.6, 90], symbol: [2, 0, 180], weave: [2, 0, 360] },
+  { id: 'd', loose: [0.4, 2.3, 90], drift: [0.6, 2.1, 90], symbol: [1, 1, 180], weave: [3, 0, 270] },
+  { id: 'e', loose: [0.1, 1.0, 0], drift: [0.3, 0.8, 0], symbol: [1, 2, 90], weave: [4, 0, 180] },
+];
+
+// The loop starts where the tiles begin to come together, so the symbol forms as the page opens.
+const START = 12;
+
+const at = ([column, row, degrees]: Place, turn = 0) =>
+  `transform: translate(${column * 20 + 12}px, ${row * 20 + 12}px) rotate(${degrees + turn}deg)`;
+
+const keyframes = tiles
+  .map((tile, index) => {
+    const late = index * 1.2;
+    return `@keyframes symbol-${tile.id} {
+  0% { ${at(tile.loose)} }
+  ${START}% { ${at(tile.drift)} }
+  ${24 + late}%, ${56 + late}% { ${at(tile.symbol)} }
+  ${68 + late}%, ${80 + late}% { ${at(tile.weave)} }
+  100% { ${at(tile.loose, 360)} }
+}
+.symbol-stage.is-live .tile-${tile.id} { animation-name: symbol-${tile.id}; }`;
+  })
+  .join('\n');
+
+const css = `@media (prefers-reduced-motion: no-preference) {
+${keyframes}
+}`;
+---
+
+<div class="symbol-wrap" aria-hidden="true">
+  <svg class="symbol-stage" viewBox="0 0 64 64" focusable="false" data-motion>
+    {
+      tiles.map((tile) => (
+        <g
+          class:list={['piece', `tile-${tile.id}`, { lime: tile.lime }]}
+          transform={`translate(${tile.symbol[0] * 20 + 12} ${tile.symbol[1] * 20 + 12}) rotate(${tile.symbol[2]})`}
+        >
+          <rect x="-8" y="-8" width="16" height="6" />
+          <rect x="-8" y="2" width="16" height="6" />
+        </g>
+      ))
+    }
+  </svg>
+</div>
+
+<style is:global set:html={css}></style>
+
+<style>
+  .symbol-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  /* --unit is the size of one unit of the 64 unit grid. --hang is how much of the top row
+     shows under the header, and --left is where the grid starts: negative, so the left tile
+     is cut by the edge of the screen. */
+  .symbol-stage {
+    --unit: 5.2px;
+    --hang: 44px;
+    --left: -58px;
+    position: absolute;
+    top: calc(var(--hang) - 20 * var(--unit));
+    left: var(--left);
+    width: calc(64 * var(--unit));
+    height: calc(64 * var(--unit));
+    overflow: visible;
+  }
+
+  .piece {
+    transform-box: view-box;
+    transform-origin: 0 0;
+    fill: var(--trama-bone);
+    fill-opacity: 0.085;
+  }
+
+  .lime {
+    fill: var(--trama-lime);
+    fill-opacity: 0.3;
+  }
+
+  /* On light the tiles are a faint black, and the lime tile is a pale fill: text may sit on it. */
+  :global([data-theme='light']) .piece {
+    fill: var(--trama-black);
+    fill-opacity: 0.06;
+  }
+
+  :global([data-theme='light']) .lime {
+    fill: var(--trama-lime);
+    fill-opacity: 0.55;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .is-live .piece {
+      animation-duration: 30s;
+      animation-delay: -3.6s;
+      animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1);
+      animation-iteration-count: infinite;
+      animation-play-state: paused;
+    }
+
+    .is-live.is-playing .piece {
+      animation-play-state: running;
+    }
+  }
+
+  @media (min-width: 760px) {
+    .symbol-stage {
+      --unit: 9px;
+      --hang: 60px;
+      --left: -110px;
+    }
+  }
+
+  @media (min-width: 1040px) {
+    .symbol-stage {
+      --unit: 13px;
+      --hang: 74px;
+      --left: calc(max(0px, (100vw - 1320px) / 2) - 216px);
+    }
+  }
+</style>

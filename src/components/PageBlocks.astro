@@ -1,0 +1,575 @@
+---
+import { php } from '../lib/highlight';
+import { pageExample } from '../data/state';
+import { messages, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const t = messages[Astro.props.lang].page;
+
+// The example is kept in src/data/page-example.php.
+const code = pageExample;
+
+// Which part of the screen each line of the example builds.
+const calls = [
+  { part: 'title', label: 'title()' },
+  { part: 'actions', label: 'headerActions()' },
+  { part: 'columns', label: '$block->columns()' },
+  { part: 'section', label: '$block->section()' },
+  { part: 'display', label: '$block->display()' },
+  { part: 'tabs', label: '$block->tabs()' },
+  { part: 'tab', label: '$block->tab()' },
+  { part: 'table', label: '$block->table()' },
+];
+
+let method: string | null = null;
+function partOf(line: string): string | null {
+  if (/function title\(/.test(line)) method = 'title';
+  if (/function headerActions\(/.test(line)) method = 'actions';
+  if (/function blocks\(/.test(line)) method = null;
+  if (method) {
+    const part = method;
+    if (/^ {4}\}$/.test(line)) method = null;
+    return part;
+  }
+  if (/\$block->columns\(|\]\)->widths\(/.test(line)) return 'columns';
+  if (/\$block->section\(/.test(line)) return 'section';
+  if (/\$block->display\(/.test(line)) return 'display';
+  if (/\$block->tabs\(/.test(line)) return 'tabs';
+  if (/\$block->tab\(/.test(line)) return 'tab';
+  if (/\$block->table\(/.test(line)) return 'table';
+  return null;
+}
+
+const html = await php(code, partOf);
+for (const call of calls) {
+  if (!html.includes(`data-part="${call.part}"`)) {
+    throw new Error(`The README example no longer has a line for ${call.label}. Update PageBlocks.astro.`);
+  }
+}
+
+const pairs = (count: number) => Array.from({ length: count });
+---
+
+<div class="stage" data-page-blocks>
+  <div class="calls" role="group" aria-label={t.callsLabel}>
+    {
+      calls.map((call, index) => (
+        <button type="button" data-call={call.part} aria-pressed={index === 0 ? 'true' : 'false'}>
+          <code>{call.label}</code>
+          <span class="says" hidden>{t.calls[call.part]}</span>
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="screen">
+    <div class="mock" role="img" aria-label={t.mockAlt}>
+      <div class="mock-head">
+        <strong data-part="title">Order 1042</strong>
+        <span class="mock-actions" data-part="actions">
+          <span class="mock-button">Edit</span>
+          <span class="mock-button primary">Duplicate</span>
+        </span>
+      </div>
+
+      <div class="mock-columns" data-part="columns">
+        <div class="mock-section" data-part="section">
+          <span class="mock-label">Order</span>
+          <div class="mock-display two" data-part="display">
+            {pairs(4).map(() => <span class="pair"><i /><b /></span>)}
+          </div>
+        </div>
+        <div class="mock-section" data-part="section">
+          <span class="mock-label">Customer</span>
+          <div class="mock-display" data-part="display">
+            {pairs(3).map(() => <span class="pair"><i /><b /></span>)}
+          </div>
+        </div>
+      </div>
+
+      <div class="mock-tabs" data-part="tabs">
+        <div class="mock-tablist">
+          <span class="current" data-part="tab">Items</span>
+          <span>Comments</span>
+        </div>
+        <div class="mock-table" data-part="table">
+          {
+            pairs(5).map((_, row) => (
+              <div class={row === 0 ? 'row head' : 'row'}>
+                <i style={`width:${row % 2 ? 62 : 70}%`} />
+                <i style={`width:${row % 2 ? 60 : 44}%`} />
+                <i style={`width:${row % 2 ? 30 : 46}%`} />
+                <i style={`width:${row % 2 ? 66 : 52}%`} />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+    <!-- What the chosen call does: one text, which changes with the choice. -->
+    <p class="chosen" aria-live="polite">
+      <code data-chosen-call>{calls[0].label}</code>
+      <span data-chosen>{t.calls[calls[0].part]}</span>
+    </p>
+    <p class="hint">{t.hint}</p>
+  </div>
+
+  <div class="code listing">
+    <div class="frame">
+      <div class="code-bar">
+        <span>OrderDetailPage.php</span>
+        <span class="sideways" data-sideways hidden>{t.scrollHint}</span>
+      </div>
+      <div class="scroll" tabindex="0" role="region" aria-label={t.codeLabel} data-scroll set:html={html} />
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var stage = document.querySelector('[data-page-blocks]');
+    if (!stage) return;
+    var calls = stage.querySelectorAll('[data-call]');
+    var chosen = stage.querySelector('[data-chosen]');
+    var chosenCall = stage.querySelector('[data-chosen-call]');
+    var scroll = stage.querySelector('[data-scroll]');
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function choose(part) {
+      calls.forEach(function (call) {
+        var on = call.dataset.call === part;
+        call.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (on) {
+          chosen.textContent = call.querySelector('.says').textContent;
+          chosenCall.textContent = call.querySelector('code').textContent;
+        }
+      });
+      stage.querySelectorAll('[data-part]').forEach(function (node) {
+        node.classList.toggle('is-on', node.dataset.part === part);
+      });
+    }
+    // Where the code has its own scroll, bring the chosen lines into it. Only the code moves, never the page.
+    function reveal() {
+      var line = scroll.querySelector('.line.is-on');
+      if (!line || scroll.scrollHeight <= scroll.clientHeight + 1) return;
+      var top = line.getBoundingClientRect().top - scroll.getBoundingClientRect().top + scroll.scrollTop;
+      scroll.scrollTo({ top: Math.max(0, top - 56), behavior: still.matches ? 'auto' : 'smooth' });
+    }
+    function partUnder(event) {
+      var node = event.target.closest('[data-part]');
+      return node && stage.contains(node) ? node : null;
+    }
+    calls.forEach(function (call) {
+      call.addEventListener('click', function () {
+        choose(call.dataset.call);
+        reveal();
+      });
+    });
+    // Pointing at a block of the drawn page, or at a line of the code, chooses its call.
+    // The code is brought into view only when the choice came from the drawing: a line that is
+    // being pointed at must not move under the pointer.
+    function pointed(event) {
+      var node = partUnder(event);
+      if (!node || node.classList.contains('is-on')) return;
+      choose(node.dataset.part);
+      if (!scroll.contains(node)) reveal();
+    }
+    stage.addEventListener('pointerover', pointed);
+    stage.addEventListener('click', pointed);
+    choose(calls[0].dataset.call);
+
+    // Say that the code scrolls sideways only when it really does.
+    var sideways = stage.querySelector('[data-sideways]');
+    function measure() {
+      sideways.hidden = scroll.scrollWidth <= scroll.clientWidth + 1;
+    }
+    measure();
+    window.addEventListener('resize', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  })();
+</script>
+
+<style>
+  /* The whole figure is a code surface: dark in both themes. */
+  .stage {
+    background: var(--trama-black);
+    color: var(--trama-bone);
+    border: 1px solid var(--trama-line-dark);
+  }
+
+  /* The calls are a strip of tabs across the top of the figure. */
+  .calls {
+    grid-area: calls;
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--trama-line-dark);
+    margin-bottom: -1px;
+    min-width: 0;
+  }
+
+  .calls button {
+    flex: 1 1 auto;
+    min-height: 48px;
+    padding: 0 16px;
+    border: 0;
+    border-right: 1px solid var(--trama-line-dark);
+    border-bottom: 1px solid var(--trama-line-dark);
+    background: transparent;
+    color: var(--trama-grey);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .calls code {
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+
+  .calls button:hover {
+    color: var(--trama-bone);
+  }
+
+  .calls button:focus-visible {
+    outline-color: var(--trama-lime);
+    outline-offset: -3px;
+  }
+
+  .calls button[aria-pressed='true'] {
+    background: var(--trama-lime);
+    color: var(--trama-black);
+  }
+
+  .calls button[aria-pressed='true'] code {
+    font-weight: 700;
+  }
+
+  /* Under the drawn page: the chosen call and what it does. Room for three lines, so the
+     figure keeps its height when the text changes. */
+  .chosen {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    margin-top: 20px;
+    padding-left: 14px;
+    border-left: 3px solid var(--trama-lime);
+    min-height: calc(1.3125rem + 6px + 3 * 1.45 * 0.9375rem);
+    color: var(--trama-bone);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .chosen code {
+    color: var(--trama-lime);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'calls' 'screen' 'code';
+  }
+
+  .screen {
+    grid-area: screen;
+    padding: 20px;
+    min-width: 0;
+  }
+
+  .hint {
+    margin-top: 14px;
+    color: var(--trama-grey);
+    font-size: 0.875rem;
+  }
+
+  .mock {
+    border: 1px solid var(--trama-line-dark);
+    padding: 16px;
+    display: grid;
+    gap: 16px;
+    font-family: var(--trama-font-display);
+  }
+
+  .mock-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .mock-head strong {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .mock-actions {
+    display: inline-flex;
+    gap: 8px;
+  }
+
+  .mock-button {
+    padding: 7px 12px;
+    border: 1px solid var(--trama-line-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .mock-button.primary {
+    border-color: var(--trama-lime);
+    background: var(--trama-lime);
+    color: var(--trama-black);
+  }
+
+  .mock-columns {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+  }
+
+  .mock-section {
+    background: var(--trama-charcoal);
+    border: 1px solid var(--trama-line-dark);
+    padding: 14px;
+    min-width: 0;
+  }
+
+  .mock-label {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .mock-display {
+    display: grid;
+    gap: 14px 16px;
+  }
+
+  .mock-display.two {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pair {
+    display: grid;
+    gap: 6px;
+  }
+
+  .pair i,
+  .pair b,
+  .row i {
+    display: block;
+    height: 5px;
+    background: var(--trama-grey-dark);
+  }
+
+  .pair i {
+    width: 44%;
+  }
+
+  .pair b {
+    height: 8px;
+    width: 86%;
+    background: var(--trama-grey);
+  }
+
+  .mock-tablist {
+    display: flex;
+    gap: 20px;
+    border-bottom: 1px solid var(--trama-line-dark);
+    margin-bottom: 14px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--trama-grey);
+  }
+
+  .mock-tablist span {
+    padding-bottom: 8px;
+    margin-bottom: -1px;
+    border-bottom: 3px solid transparent;
+  }
+
+  .mock-tablist .current {
+    color: var(--trama-bone);
+    border-bottom-color: var(--trama-lime);
+  }
+
+  .mock-table {
+    border: 1px solid var(--trama-line-dark);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 2.2fr 1fr 1fr 1fr;
+    gap: 16px;
+    padding: 13px 14px;
+    border-top: 1px solid var(--trama-line-dark);
+  }
+
+  .row.head {
+    border-top: 0;
+    background: var(--trama-charcoal);
+  }
+
+  .row.head i {
+    background: var(--trama-grey);
+  }
+
+  /* The chosen block, and the lines that build it. */
+  .mock :global(.is-on) {
+    outline: 2px solid var(--trama-lime);
+    outline-offset: 4px;
+  }
+
+  .listing {
+    grid-area: code;
+    border: 0;
+    border-top: 1px solid var(--trama-line-dark);
+    min-width: 0;
+  }
+
+  .sideways {
+    color: var(--trama-bone);
+  }
+
+  /* Long lines scroll sideways, under a bar that is always drawn, so it is plain that there is more. */
+  .scroll {
+    overflow-x: auto;
+  }
+
+  .scroll::-webkit-scrollbar {
+    width: 14px;
+    height: 14px;
+  }
+
+  .scroll::-webkit-scrollbar-corner {
+    background: var(--trama-black);
+  }
+
+  .scroll::-webkit-scrollbar-track {
+    background: var(--trama-black);
+    border-top: 1px solid var(--trama-line-dark);
+  }
+
+  .scroll::-webkit-scrollbar-thumb {
+    background: var(--trama-grey);
+    border: 4px solid var(--trama-black);
+    border-top-width: 5px;
+  }
+
+  .scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--trama-bone);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    .scroll {
+      scrollbar-color: var(--trama-grey) var(--trama-black);
+    }
+  }
+
+  .scroll:focus-visible {
+    outline-color: var(--trama-lime);
+    outline-offset: -2px;
+  }
+
+  .scroll :global(pre) {
+    width: max-content;
+    min-width: 100%;
+    padding: 16px 0;
+    background: transparent !important;
+    font-size: 0.8125rem;
+    line-height: 1.75;
+    counter-reset: line;
+  }
+
+  .scroll :global(.line) {
+    display: inline-block;
+    width: 100%;
+    padding: 0 20px 0 0;
+    border-left: 3px solid transparent;
+  }
+
+  .scroll :global(.line::before) {
+    counter-increment: line;
+    content: counter(line);
+    display: inline-block;
+    width: 2.6em;
+    margin-right: 1.2em;
+    color: var(--trama-grey-dark);
+    text-align: right;
+  }
+
+  .scroll :global(.line.is-on) {
+    background: var(--trama-line-dark);
+    border-left-color: var(--trama-lime);
+  }
+
+  .scroll :global(.line.is-on::before) {
+    color: var(--trama-lime);
+  }
+
+  @media (min-width: 1040px) {
+    /* The code is as tall as the drawn page beside it, and scrolls inside that height.
+       Choosing a call brings its lines into view, so nothing is left empty and nothing is far. */
+    .stage {
+      grid-template-columns: minmax(360px, 1fr) minmax(0, 1.65fr);
+      grid-template-areas: 'calls calls' 'screen code';
+    }
+
+    .calls {
+      flex-wrap: nowrap;
+    }
+
+    .calls button {
+      padding: 0 12px;
+      text-align: center;
+    }
+
+    .calls button:last-child {
+      border-right: 0;
+    }
+
+    .screen {
+      padding: 32px;
+    }
+
+    .mock {
+      padding: 24px;
+      gap: 20px;
+    }
+
+    .listing {
+      position: relative;
+      border-top: 0;
+      border-left: 1px solid var(--trama-line-dark);
+    }
+
+    .frame {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .scroll {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+    }
+
+    .scroll::-webkit-scrollbar-track {
+      border-top: 0;
+      border-left: 1px solid var(--trama-line-dark);
+    }
+
+    .scroll::-webkit-scrollbar-thumb {
+      border-top-width: 4px;
+      border-left-width: 5px;
+    }
+  }
+</style>

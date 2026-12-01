@@ -1,0 +1,24 @@
+---
+// One basket-weave tile of the symbol: two bars of 6 with a gap of 4, on a 16 unit tile.
+// `turn` draws it turned against its neighbour.
+interface Props {
+  turn?: boolean;
+}
+const { turn = false } = Astro.props;
+---
+
+<svg class="tile" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  {
+    turn ? (
+      <>
+        <rect x="0" y="0" width="6" height="16" />
+        <rect x="10" y="0" width="6" height="16" />
+      </>
+    ) : (
+      <>
+        <rect x="0" y="0" width="16" height="6" />
+        <rect x="0" y="10" width="16" height="6" />
+      </>
+    )
+  }
+</svg>

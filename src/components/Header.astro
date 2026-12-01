@@ -1,0 +1,378 @@
+---
+import lockupDark from '../../brand/logo/lockup.svg?raw';
+import lockupLight from '../../brand/logo/lockup-on-light.svg?raw';
+
+import { homePath, languages, messages, paths, type Lang, type PageId } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  page: PageId;
+}
+const { lang, page } = Astro.props;
+const t = messages[lang].header;
+
+// Pages that are planned and not written yet. They are shown, not linked.
+const planned = t.planned;
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href={homePath[lang]} aria-label={t.homeLabel}>
+      <span class="on-dark" set:html={lockupDark} />
+      <span class="on-light" set:html={lockupLight} />
+    </a>
+
+    <nav class="nav" aria-label={t.navLabel}>
+      <ul>
+        <li>
+          <a class="page" href={paths.why[lang]} aria-current={page === 'why' ? 'page' : undefined}>{t.why}</a>
+        </li>
+        {
+          planned.map((name) => (
+            <li>
+              <span class="planned" aria-disabled="true">
+                {name}
+                <small>{t.soon}</small>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <!-- On a narrow screen the same pages are behind a button. It needs no script. -->
+    <details class="menu">
+      <summary>{t.menu}</summary>
+      <ul>
+        <li>
+          <a class="page" href={paths.why[lang]} aria-current={page === 'why' ? 'page' : undefined}>{t.why}</a>
+        </li>
+        {
+          planned.map((name) => (
+            <li>
+              <span class="planned" aria-disabled="true">
+                {name}
+                <small>{t.soon}</small>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </details>
+
+    <nav class="languages" aria-label={t.languageLabel}>
+      <ul>
+        {
+          languages.map((item) => (
+            <li>
+              <a
+                href={paths[page][item.lang]}
+                hreflang={item.htmlLang}
+                lang={item.htmlLang}
+                title={item.name}
+                aria-current={item.lang === lang ? 'true' : undefined}
+              >
+                {item.short}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <button
+      class="theme"
+      type="button"
+      data-theme-toggle
+      data-light={t.light}
+      data-dark={t.dark}
+      data-to-light={t.switchToLight}
+      data-to-dark={t.switchToDark}
+      aria-label={t.switchToLight}
+    >
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <rect class="half" x="0" y="0" width="8" height="16"></rect>
+        <rect class="frame" x="0.5" y="0.5" width="15" height="15"></rect>
+      </svg>
+      <span data-theme-label>{t.light}</span>
+    </button>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    var button = document.querySelector('[data-theme-toggle]');
+    var label = document.querySelector('[data-theme-label]');
+    function show() {
+      var other = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      label.textContent = other === 'light' ? button.dataset.light : button.dataset.dark;
+      button.setAttribute('aria-label', other === 'light' ? button.dataset.toLight : button.dataset.toDark);
+    }
+    button.addEventListener('click', function () {
+      var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('starlight-theme', next);
+      } catch (error) {}
+      show();
+    });
+    show();
+  })();
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--trama-bg);
+    border-bottom: 1px solid var(--trama-line);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+  }
+
+  .logo {
+    display: block;
+    text-decoration: none;
+    background: none !important;
+  }
+
+  .logo :global(svg) {
+    display: block;
+    width: auto;
+    height: 30px;
+  }
+
+  .on-light {
+    display: none;
+  }
+
+  :global([data-theme='light']) .on-light {
+    display: block;
+  }
+
+  :global([data-theme='light']) .on-dark {
+    display: none;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .nav ul {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .page {
+    color: var(--trama-text);
+    font-family: var(--trama-font-display);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    padding-block: 6px;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+  }
+
+  .page:hover {
+    color: var(--trama-text);
+    background: transparent;
+    border-bottom-color: var(--trama-text);
+  }
+
+  /* The page you are on: a lime bar under its name. A bar this thick is a fill, on light too. */
+  .page[aria-current='page'] {
+    border-bottom-color: var(--trama-lime);
+  }
+
+  .menu {
+    margin-left: auto;
+  }
+
+  .menu summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--trama-line);
+    font-family: var(--trama-font-display);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .menu[open] summary {
+    background: var(--trama-text);
+    border-color: var(--trama-text);
+    color: var(--trama-bg);
+  }
+
+  .menu ul {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: grid;
+    padding: 8px var(--gutter) 16px;
+    background: var(--trama-bg);
+    border-bottom: 1px solid var(--trama-line);
+  }
+
+  .menu li {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    border-top: 1px solid var(--trama-line);
+  }
+
+  .menu li:first-child {
+    border-top: 0;
+  }
+
+  .planned {
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    color: var(--trama-text-muted);
+    font-family: var(--trama-font-display);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: default;
+  }
+
+  .planned small {
+    padding: 1px 5px;
+    border: 1px solid var(--trama-line);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .languages ul {
+    display: flex;
+  }
+
+  .languages a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0 10px;
+    border: 1px solid var(--trama-line);
+    color: var(--trama-text-muted);
+    font-family: var(--trama-font-display);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-decoration: none;
+    background: transparent;
+  }
+
+  .languages li + li a {
+    border-left: 0;
+  }
+
+  .languages a:hover {
+    color: var(--trama-text);
+    background: transparent;
+  }
+
+  /* The current language: a filled cell, which reads the same in both themes. */
+  .languages a[aria-current='true'] {
+    background: var(--trama-text);
+    border-color: var(--trama-text);
+    color: var(--trama-bg);
+  }
+
+  .theme {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--trama-line);
+    background: transparent;
+    color: var(--trama-text);
+    font-family: var(--trama-font-display);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .theme:hover {
+    border-color: var(--trama-text);
+  }
+
+  .theme .half {
+    fill: currentColor;
+  }
+
+  .theme .frame {
+    fill: none;
+    stroke: currentColor;
+  }
+
+  /* On a narrow phone the theme button keeps its mark and drops its word. */
+  @media (max-width: 419px) {
+    .theme span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .theme {
+      position: relative;
+      padding: 0 11px;
+    }
+  }
+
+  @media (max-width: 399px) {
+    .bar {
+      gap: 8px;
+    }
+
+    .logo :global(svg) {
+      height: 26px;
+    }
+
+    .languages a {
+      min-width: 36px;
+      padding: 0 8px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .menu {
+      display: none;
+    }
+
+    .nav {
+      display: block;
+    }
+
+    .logo {
+      margin-right: 24px;
+    }
+
+    .nav {
+      margin-right: auto;
+    }
+  }
+</style>
