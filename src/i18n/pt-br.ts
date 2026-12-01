@@ -155,10 +155,10 @@ export const ptBR: Messages = {
   state: {
     title: 'Em que pé está',
     lead: 'O Trama está sendo construído com o design primeiro.',
-    notBuilt: 'O design está escrito. O framework ainda não foi construído.',
+    notBuilt: 'O design está escrito. O framework está em construção, e hoje mostra um painel vazio.',
     decisions: 'decisões registradas, cada uma com o que foi rejeitado e por quê',
     designs: 'documentos de design, um para cada parte do framework',
-    counted: 'Contados no repositório quando esta página foi gerada.',
+    counted: 'Contados em 1 de dezembro de 2026.',
     noComponent:
       'Nenhum componente foi revisado ainda, então nenhum está disponível para um projeto. A página de componentes vai mostrar o estado de cada um',
     orderTitle: 'A ordem do trabalho',

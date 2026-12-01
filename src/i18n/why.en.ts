@@ -18,8 +18,8 @@ export const whyEn: WhyMessages = {
   honest: {
     title: 'A design compared with a product',
     text: [
-      'Filament 5 exists and runs. Trama is designed and not built yet.',
-      'Every Trama example on this page is copied from its design documents, and none of it runs today. Every Filament example is copied from Filament v5.12.0 and links to the file it came from.',
+      'Filament 5 exists and runs. Trama is designed, and its first pieces are being built.',
+      'Every Trama example on this page comes from its design, and most of it does not run yet. Every Filament example is copied from Filament v5.12.0 and links to the file it came from.',
     ],
   },
   reading: {

@@ -434,16 +434,16 @@ public function panel(Panel $panel): Panel
     public function primaryColor(): ColorScale
     {
         return new ColorScale(
-            shade50: '#E6F5FA',
-            shade100: '#CCEBF5',
+            shade50: '#EEF2FF',
+            shade100: '#E0E7FF',
             // shade200 to shade900, one argument each
-            shade950: '#00141A',
+            shade950: '#1E1B4B',
         );
     }
 
     public function bodyFont(): string
     {
-        return 'Proxima Nova';
+        return 'IBM Plex Sans';
     }
 
     public function darkMode(): DarkMode

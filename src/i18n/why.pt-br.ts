@@ -19,8 +19,8 @@ export const whyPtBR: WhyMessages = {
   honest: {
     title: 'Um design comparado com um produto',
     text: [
-      'O Filament 5 existe e roda. O Trama está desenhado e ainda não foi construído.',
-      'Todo exemplo do Trama nesta página foi copiado dos documentos de design, e nenhum deles roda hoje. Todo exemplo do Filament foi copiado do Filament v5.12.0 e tem o link para o arquivo de onde saiu.',
+      'O Filament 5 existe e roda. O Trama está desenhado, e as primeiras peças estão em construção.',
+      'Todo exemplo do Trama nesta página vem do design dele, e a maior parte ainda não roda. Todo exemplo do Filament foi copiado do Filament v5.12.0 e tem o link para o arquivo de onde saiu.',
     ],
   },
   reading: {

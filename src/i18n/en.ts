@@ -144,10 +144,10 @@ export const en: Messages = {
   state: {
     title: 'Where things stand',
     lead: 'Trama is being built design first.',
-    notBuilt: 'The design is written down. The framework is not built yet.',
+    notBuilt: 'The design is written down. The framework is being built, and today it shows an empty panel.',
     decisions: 'decisions recorded, each with what was rejected and why',
     designs: 'design documents, one per piece of the framework',
-    counted: 'Counted in the repository when this page was built.',
+    counted: 'Counted on 1 December 2026.',
     noComponent:
       'No component has been revised yet, so none is available to a project. The components page will show the state of each one',
     orderTitle: 'The order of the work',

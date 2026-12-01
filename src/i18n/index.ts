@@ -11,14 +11,18 @@ export const messages: Record<Lang, Messages> = { en, 'pt-br': ptBR };
 export const whyMessages: Record<Lang, WhyMessages> = { en: whyEn, 'pt-br': whyPtBR };
 
 /** Where the home page of each language lives. English is the default, at the root. */
-export const homePath: Record<Lang, string> = { en: '/', 'pt-br': '/pt-br/' };
+// Every address starts with the base of the site, which is "/" unless the
+// site is published under a folder (the `base` option of astro.config.mjs).
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+export const homePath: Record<Lang, string> = { en: `${base}/`, 'pt-br': `${base}/pt-br/` };
 
 /** The pages of the site, and the address of each one in each language. */
 export type PageId = 'home' | 'why';
 
 export const paths: Record<PageId, Record<Lang, string>> = {
   home: homePath,
-  why: { en: '/why-trama/', 'pt-br': '/pt-br/por-que-o-trama/' },
+  why: { en: `${base}/why-trama/`, 'pt-br': `${base}/pt-br/por-que-o-trama/` },
 };
 
 /** The languages as the header lists them. */
