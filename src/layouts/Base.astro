@@ -39,7 +39,8 @@ const address = (path: string) => (Astro.site ? new URL(path, Astro.site).href :
     <link rel="preload" as="font" type="font/woff2" href={monoFont} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={textFont} crossorigin />
     <script is:inline>
-      // Dark is the default. A choice made with the button, or ?theme=light in the address, wins.
+      // Dark is the default, and there is no button to change it. The light theme is still
+      // there: ?theme=light in the address shows it and keeps it, ?theme=dark goes back.
       // The choice is kept under the key Starlight uses, so it carries over to the documentation.
       (function () {
         var asked = new URLSearchParams(location.search).get('theme');
@@ -48,6 +49,11 @@ const address = (path: string) => (Astro.site ? new URL(path, Astro.site).href :
           saved = localStorage.getItem('starlight-theme');
         } catch (error) {}
         var theme = asked === 'light' || asked === 'dark' ? asked : saved === 'light' ? 'light' : 'dark';
+        if (theme === asked) {
+          try {
+            localStorage.setItem('starlight-theme', theme);
+          } catch (error) {}
+        }
         document.documentElement.dataset.theme = theme;
       })();
     </script>

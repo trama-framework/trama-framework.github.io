@@ -22,10 +22,6 @@ export interface Messages {
     menu: string;
     soon: string;
     languageLabel: string;
-    light: string;
-    dark: string;
-    switchToLight: string;
-    switchToDark: string;
     skip: string;
   };
   hero: {

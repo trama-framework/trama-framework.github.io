@@ -17,10 +17,6 @@ export const en: Messages = {
     menu: 'Menu',
     soon: 'soon',
     languageLabel: 'Language',
-    light: 'Light',
-    dark: 'Dark',
-    switchToLight: 'Switch to the light theme',
-    switchToDark: 'Switch to the dark theme',
     skip: 'Skip to the content',
   },
   hero: {

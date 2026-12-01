@@ -23,10 +23,6 @@ export const ptBR: Messages = {
     menu: 'Menu',
     soon: 'em breve',
     languageLabel: 'Idioma',
-    light: 'Claro',
-    dark: 'Escuro',
-    switchToLight: 'Mudar para o tema claro',
-    switchToDark: 'Mudar para o tema escuro',
     skip: 'Ir para o conteúdo',
   },
   hero: {

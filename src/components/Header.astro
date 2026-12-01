@@ -4,14 +4,14 @@ import lockupLight from '../../brand/logo/lockup-on-light.svg?raw';
 
 import { homePath, languages, messages, paths, type Lang, type PageId } from '../i18n';
 
-// The documentation is a site of its own. The website only links to it.
-const documentationUrl = 'https://trama-framework.github.io/docs/';
-
 interface Props {
   lang: Lang;
   page: PageId;
 }
 const { lang, page } = Astro.props;
+
+// The documentation is a site of its own, in the same two languages. The website only links to it.
+const documentationUrl = { en: 'https://trama-framework.github.io/docs/', 'pt-br': 'https://trama-framework.github.io/docs/pt-br/' }[lang];
 const t = messages[lang].header;
 
 // Pages that are planned and not written yet. They are shown, not linked.
@@ -88,46 +88,8 @@ const planned = t.planned;
         }
       </ul>
     </nav>
-
-    <button
-      class="theme"
-      type="button"
-      data-theme-toggle
-      data-light={t.light}
-      data-dark={t.dark}
-      data-to-light={t.switchToLight}
-      data-to-dark={t.switchToDark}
-      aria-label={t.switchToLight}
-    >
-      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-        <rect class="half" x="0" y="0" width="8" height="16"></rect>
-        <rect class="frame" x="0.5" y="0.5" width="15" height="15"></rect>
-      </svg>
-      <span data-theme-label>{t.light}</span>
-    </button>
   </div>
 </header>
-
-<script is:inline>
-  (function () {
-    var button = document.querySelector('[data-theme-toggle]');
-    var label = document.querySelector('[data-theme-label]');
-    function show() {
-      var other = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-      label.textContent = other === 'light' ? button.dataset.light : button.dataset.dark;
-      button.setAttribute('aria-label', other === 'light' ? button.dataset.toLight : button.dataset.toDark);
-    }
-    button.addEventListener('click', function () {
-      var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-      document.documentElement.dataset.theme = next;
-      try {
-        localStorage.setItem('starlight-theme', next);
-      } catch (error) {}
-      show();
-    });
-    show();
-  })();
-</script>
 
 <style>
   .site-header {
@@ -306,50 +268,6 @@ const planned = t.planned;
     background: var(--trama-text);
     border-color: var(--trama-text);
     color: var(--trama-bg);
-  }
-
-  .theme {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 40px;
-    padding: 0 14px;
-    border: 1px solid var(--trama-line);
-    background: transparent;
-    color: var(--trama-text);
-    font-family: var(--trama-font-display);
-    font-size: 0.8125rem;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .theme:hover {
-    border-color: var(--trama-text);
-  }
-
-  .theme .half {
-    fill: currentColor;
-  }
-
-  .theme .frame {
-    fill: none;
-    stroke: currentColor;
-  }
-
-  /* On a narrow phone the theme button keeps its mark and drops its word. */
-  @media (max-width: 419px) {
-    .theme span {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
-
-    .theme {
-      position: relative;
-      padding: 0 11px;
-    }
   }
 
   @media (max-width: 399px) {
