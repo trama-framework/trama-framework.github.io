@@ -141,7 +141,7 @@ export const en: Messages = {
   state: {
     title: 'Where things stand',
     lead: 'Trama is being built design first.',
-    notBuilt: 'The design is written down. The framework is being built, and today it shows an empty panel.',
+    notBuilt: 'The design is written down. The framework is being built, and today it has a panel with a login against an API, a menu, guarded pages and a list of records read from an API.',
     decisions: 'decisions recorded, each with what was rejected and why',
     designs: 'design documents, one per piece of the framework',
     counted: 'Counted on 1 December 2026.',

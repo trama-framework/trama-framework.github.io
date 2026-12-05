@@ -24,7 +24,7 @@ export const steps: Step[] = [
     number: '1',
     name: 'List',
     endsWith:
-      'Login against the fake API and a list page: `Source`, `ApiContract`, `Table`, pagination, filters, empty state',
+      'Login against the demo API and a list page: `Source`, `ApiContract`, `Table`, pagination, filters, empty state. Then the same over two public APIs',
   },
   {
     number: '2',

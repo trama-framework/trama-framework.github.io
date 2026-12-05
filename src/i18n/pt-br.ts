@@ -152,7 +152,7 @@ export const ptBR: Messages = {
   state: {
     title: 'Em que pé está',
     lead: 'O Trama está sendo construído com o design primeiro.',
-    notBuilt: 'O design está escrito. O framework está em construção, e hoje mostra um painel vazio.',
+    notBuilt: 'O design está escrito. O framework está em construção, e hoje tem um painel com login contra uma API, menu, páginas protegidas e uma listagem de registros lidos de uma API.',
     decisions: 'decisões registradas, cada uma com o que foi rejeitado e por quê',
     designs: 'documentos de design, um para cada parte do framework',
     counted: 'Contados em 1 de dezembro de 2026.',
@@ -172,7 +172,7 @@ export const ptBR: Messages = {
         source: 'List',
         name: 'Listagem',
         endsWith:
-          'Login contra a API falsa e uma página de listagem: `Source`, `ApiContract`, `Table`, paginação, filtros, estado vazio',
+          'Login contra a API de demonstração e uma página de listagem: `Source`, `ApiContract`, `Table`, paginação, filtros, estado vazio. Depois, o mesmo sobre duas APIs públicas',
       },
       '2': {
         source: 'Record',
