@@ -9,7 +9,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = messages[lang].footer;
-const { planned, soon, why } = messages[lang].header;
+const { why } = messages[lang].header;
 ---
 
 <footer class="site-footer">
@@ -29,13 +29,6 @@ const { planned, soon, why } = messages[lang].header;
       <ul class="pages">
         <li><a href={homePath[lang]}>{t.home}</a></li>
         <li><a href={paths.why[lang]}>{why}</a></li>
-        {
-          planned.map((name) => (
-            <li class="muted">
-              {name} <small>{soon}</small>
-            </li>
-          ))
-        }
       </ul>
     </div>
 
@@ -109,16 +102,6 @@ const { planned, soon, why } = messages[lang].header;
 
   .pages li {
     white-space: nowrap;
-  }
-
-  .pages small {
-    margin-left: 6px;
-    padding: 1px 5px;
-    border: 1px solid var(--trama-line);
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
   }
 
   .company {

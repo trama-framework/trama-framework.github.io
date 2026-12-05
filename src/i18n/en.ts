@@ -13,9 +13,7 @@ export const en: Messages = {
     navLabel: 'Main',
     why: 'Why Trama',
     docs: 'Docs',
-    planned: ['Components', 'About'],
     menu: 'Menu',
-    soon: 'soon',
     languageLabel: 'Language',
     skip: 'Skip to the content',
   },
@@ -24,8 +22,6 @@ export const en: Messages = {
     what: 'A PHP framework for admin panels. It starts from Filament, for projects that are corporate, long-lived and worked on by several teams.',
     seeCode: 'See a page in code',
     costs: 'What it costs',
-    status: 'Design first. The first version, 0.1.0, is out.',
-    statusLink: 'Where things stand',
     saveTitle: 'One save, start to finish',
     panel: 'Panel',
     api: 'API',
@@ -132,24 +128,33 @@ export const en: Messages = {
         said: 'If you have a database and want a CRUD tomorrow, Filament is the better choice.',
       },
       {
-        cost: 'Fewer components at the start.',
-        said: 'They are ported as they are needed. The components page will show the state of each.',
+        cost: 'Fewer components than Filament.',
+        said: 'Each one is written again for Trama, with its own view and its own data. A control Trama does not have is written by the project, as a field or a block of its own.',
       },
       { cost: 'Prototyping is slower.', said: 'There is no shortcut from a model to a screen.' },
     ],
   },
-  state: {
-    title: 'Where things stand',
-    lead: 'Trama is being built design first.',
-    notBuilt: 'The design is written down. The framework is being built, and today it has a panel with a login against an API, a menu, guarded pages and a list of records read from an API.',
-    decisions: 'decisions recorded, each with what was rejected and why',
-    designs: 'design documents, one per piece of the framework',
-    counted: 'Counted on 1 December 2026.',
-    noComponent:
-      'No component has been revised yet, so none is available to a project. The components page will show the state of each one',
-    orderTitle: 'The order of the work',
-    orderText: 'Each slice crosses every layer and ends on a screen that can be opened in a browser.',
-    steps: null,
+  components: {
+    title: 'Components, written for Trama',
+    lead: 'A field, a column, a block or an action looks and behaves in the browser as it does in Filament. What a project writes against is new.',
+    points: [
+      {
+        name: 'The look and the scripts of Filament',
+        text: "Trama keeps the styles and the browser scripts of Filament's components. A panel looks like a Filament panel, and each control responds as its Filament counterpart does.",
+      },
+      {
+        name: 'A class and a view of its own',
+        text: 'Each component is a class of Trama with its own Blade view. It is written again, not wrapped, so no Eloquent and no closure resolved by the name of a variable is left underneath it.',
+      },
+      {
+        name: 'One typed object per view',
+        text: 'A view receives one read-only object and nothing else. Opening its class shows everything the view may use, and static analysis points to a view that uses something no longer there.',
+      },
+      {
+        name: 'Replaceable, and open to the project',
+        text: 'Any view can be replaced, where it is used or in a class of the project. A project writes its own fields and blocks the same way Trama writes its own.',
+      },
+    ],
   },
   footer: {
     name: 'is Portuguese for the weft: the thread that crosses the loom, over and under the fixed threads, and turns them into fabric. The framework is that thread between a panel and the APIs behind it.',

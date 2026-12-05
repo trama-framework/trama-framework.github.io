@@ -32,11 +32,13 @@ by hand when they change there:
 
 The rules of the brand are in `brand/README.md` of the framework repository.
 
-## What the site says about the state of Trama
+## What the site speaks of
 
-`src/data/state.ts` holds it: the code example of the home page, the order of the work and the counts
-shown under "Where things stand". The pages show those values as they are, so the file is revised by
-hand when the state changes.
+The site speaks of what Trama is, in the present, at the release it is written for. It does not speak of
+what is missing or of where the work stands: no "soon", no "not yet", no counts, no order of the work.
+What a version has is said by the documentation, https://trama-framework.github.io/docs/ .
+
+`src/data/state.ts` holds the code example of the home page.
 
 ## Languages
 
@@ -52,8 +54,6 @@ English is the default, at `/`. Brazilian Portuguese is at `/pt-br/`. "Why Trama
 | `src/data/comparison.ts` | The code of both sides of the comparison, with the file each Filament example was copied from |
 
 The opening line, "Business logic first framework.", stays in English in both. Code is never translated.
-The order of the work shown in Portuguese is checked against `src/data/state.ts` at build time: when a step
-is added, renamed or removed there, the build stops until the translation is revised.
 
 ## Motion
 

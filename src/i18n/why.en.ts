@@ -16,10 +16,10 @@ export const whyEn: WhyMessages = {
   second:
     'The change comes down to one thing. A Trama panel has no way to the data except the API, so the business rules cannot be passed by. The other points follow from the same care: what a screen does is written where it can be read.',
   honest: {
-    title: 'A design compared with a product',
+    title: 'Where the examples come from',
     text: [
-      'Filament 5 exists and runs. Trama is designed, and its first pieces are being built.',
-      'Every Trama example on this page comes from its design, and most of it does not run yet. Every Filament example is copied from Filament v5.12.0 and links to the file it came from.',
+      'Every Filament example is copied from Filament v5.12.0 and links to the file it came from.',
+      'Every Trama example is code a project writes with Trama. Where a class is long, the example is marked as an excerpt.',
     ],
   },
   reading: {
@@ -32,7 +32,7 @@ export const whyEn: WhyMessages = {
   index: { title: 'The nine points', subject: 'Subject', filament: 'In Filament', trama: 'In Trama' },
   labels: {
     filament: 'Filament 5',
-    trama: 'Trama, by design',
+    trama: 'Trama',
     matters: 'Why it matters on a long project',
     otherWay: 'Another way in Filament',
     cost: 'What the Trama way costs',
@@ -116,7 +116,7 @@ export const whyEn: WhyMessages = {
       ],
       otherWay:
         'Filament has custom resource pages: make:filament-page with --type=custom creates a page class and a Blade view, registered in getPages(). From there the screen is written as a Livewire component.',
-      cost: 'A plain CRUD takes four page classes written by hand, and no generator is designed.',
+      cost: 'A plain CRUD takes four page classes written by hand, and Trama has no generator that writes them.',
     },
     // Filament: creating records, "Customizing redirects"; CreateRecord.php line 344;
     // actions, create (successRedirectUrl).
@@ -174,7 +174,7 @@ export const whyEn: WhyMessages = {
       ],
       otherWay:
         'For colours, the font and dark mode alone, the panel configuration of Filament is already a single place. Filament also generates a whole palette from one colour.',
-      cost: 'A colour scale is written whole, eleven shades, because the framework does not generate them. And the colours of states (danger, warning, success, info) are not designed yet.',
+      cost: 'A colour scale is written whole, eleven shades, because the framework does not generate them. And the colours of states (danger, warning, success, info) are fixed: a theme has no method for them.',
     },
     // Filament: tables custom data, "Using an external API as a table data source".
     contract: {

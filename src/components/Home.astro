@@ -5,7 +5,6 @@ import Weft from './Weft.astro';
 import PageBlocks from './PageBlocks.astro';
 import SymbolStage from './SymbolStage.astro';
 import { messages, paths, type Lang } from '../i18n';
-import { decisionCount, designCount, frameworkExists, steps } from '../data/state';
 
 // The home page, in one language. The words are in src/i18n/.
 interface Props {
@@ -14,23 +13,6 @@ interface Props {
 const { lang } = Astro.props;
 const t = messages[lang];
 
-// The steps are kept in src/data/state.ts. A translation has to follow that list:
-// when a step is added, renamed or removed there, the build stops here until it is revised.
-const order = steps.map((step) => {
-  if (!t.state.steps) return step;
-  const translated = t.state.steps[step.number];
-  if (!translated || translated.source !== step.name) {
-    throw new Error(
-      `Step ${step.number} ("${step.name}") of src/data/state.ts has no matching translation for "${lang}". Revise src/i18n/.`,
-    );
-  }
-  return { number: step.number, name: translated.name, endsWith: translated.endsWith };
-});
-if (t.state.steps && Object.keys(t.state.steps).length !== order.length) {
-  throw new Error(`The translation for "${lang}" has steps that src/data/state.ts no longer has.`);
-}
-
-const code = (text: string) => text.replace(/`([^`]+)`/g, '<code>$1</code>');
 const l = t.why.labels;
 ---
 
@@ -47,16 +29,6 @@ const l = t.why.labels;
           <a class="button primary" href="#page">{t.hero.seeCode}</a>
           <a class="button" href="#costs">{t.hero.costs}</a>
         </div>
-        {
-          !frameworkExists && (
-            <p class="status">
-              <Tile />
-              <span>
-                {t.hero.status} <a href="#state">{t.hero.statusLink}</a>
-              </span>
-            </p>
-          )
-        }
       </div>
 
       <figure class="code save">
@@ -195,10 +167,30 @@ const l = t.why.labels;
     </div>
   </section>
 
-  <section class="section" id="design">
+  <section class="section" id="components">
     <div class="wrap">
       <div class="section-head">
         <Tile turn />
+        <h2>{t.components.title}</h2>
+        <p class="lead muted">{t.components.lead}</p>
+      </div>
+      <dl class="principles">
+        {
+          t.components.points.map((point) => (
+            <div>
+              <dt>{point.name}</dt>
+              <dd>{point.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="design">
+    <div class="wrap">
+      <div class="section-head">
+        <Tile />
         <h2>{t.design.title}</h2>
         <p class="lead muted">{t.design.lead}</p>
       </div>
@@ -218,7 +210,7 @@ const l = t.why.labels;
   <section class="section" id="who">
     <div class="wrap">
       <div class="section-head">
-        <Tile />
+        <Tile turn />
         <h2>{t.who.title}</h2>
         <p class="lead muted">{t.who.lead}</p>
       </div>
@@ -259,55 +251,6 @@ const l = t.why.labels;
     </div>
   </section>
 
-  <section class="section state" id="state">
-    <div class="wrap">
-      <div class="section-head">
-        <Tile />
-        <h2>{t.state.title}</h2>
-        <p class="lead muted">
-          {t.state.lead}
-          {!frameworkExists && ` ${t.state.notBuilt}`}
-        </p>
-      </div>
-
-      <div class="state-grid">
-        <div class="written">
-          <dl>
-            <div>
-              <dt>{decisionCount}</dt>
-              <dd>{t.state.decisions}</dd>
-            </div>
-            <div>
-              <dt>{designCount}</dt>
-              <dd>{t.state.designs}</dd>
-            </div>
-          </dl>
-          <p class="muted small">{t.state.counted}</p>
-          <p>
-            {t.state.noComponent} <span class="soon">{t.header.soon}</span>
-          </p>
-        </div>
-
-        <div class="order">
-          <h3>{t.state.orderTitle}</h3>
-          <p class="muted">{t.state.orderText}</p>
-          <ol>
-            {
-              order.map((step) => (
-                <li>
-                  <span class="number">{step.number}</span>
-                  <div>
-                    <strong>{step.name}</strong>
-                    <p class="muted" set:html={code(step.endsWith)} />
-                  </div>
-                </li>
-              ))
-            }
-          </ol>
-        </div>
-      </div>
-    </div>
-  </section>
 </Base>
 
 <script is:inline>
@@ -391,20 +334,6 @@ const l = t.why.labels;
     .go .button {
       flex: 0 0 auto;
     }
-  }
-
-  .status {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    margin-top: 28px;
-    font-size: 0.9375rem;
-    color: var(--trama-text-muted);
-  }
-
-  .status :global(.tile) {
-    margin-top: 4px;
-    color: var(--trama-text);
   }
 
   .save {
@@ -862,104 +791,4 @@ const l = t.why.labels;
     }
   }
 
-  /* Where things stand */
-  .state {
-    border-top: 0;
-  }
-
-  .state-grid {
-    display: grid;
-    gap: 56px;
-  }
-
-  .written dl {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border: 1px solid var(--trama-line);
-  }
-
-  .written dl > div {
-    padding: 20px;
-  }
-
-  .written dl > div + div {
-    border-left: 1px solid var(--trama-line);
-  }
-
-  .written dt {
-    font-family: var(--trama-font-display);
-    font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 1;
-    margin-bottom: 10px;
-  }
-
-  .written dd {
-    color: var(--trama-text-muted);
-    font-size: 0.9375rem;
-    line-height: 1.45;
-  }
-
-  .written .small {
-    margin-top: 10px;
-    font-size: 0.8125rem;
-  }
-
-  .written > p:last-child {
-    margin-top: 28px;
-    max-width: 46ch;
-  }
-
-  .soon {
-    display: inline-block;
-    padding: 1px 5px;
-    border: 1px solid var(--trama-line);
-    color: var(--trama-text-muted);
-    font-family: var(--trama-font-display);
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    vertical-align: 0.1em;
-  }
-
-  .order h3 {
-    margin-bottom: 6px;
-  }
-
-  .order ol {
-    margin-top: 20px;
-    border-top: 1px solid var(--trama-line);
-  }
-
-  .order li {
-    display: grid;
-    grid-template-columns: 32px minmax(0, 1fr);
-    gap: 12px;
-    padding-block: 16px;
-    border-bottom: 1px solid var(--trama-line);
-  }
-
-  .order .number {
-    font-family: var(--trama-font-display);
-    font-weight: 800;
-  }
-
-  .order strong {
-    font-family: var(--trama-font-display);
-    font-weight: 700;
-  }
-
-  .order li p {
-    font-size: 0.9375rem;
-    line-height: 1.5;
-  }
-
-  @media (min-width: 960px) {
-    .state-grid {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      column-gap: 64px;
-    }
-  }
 </style>

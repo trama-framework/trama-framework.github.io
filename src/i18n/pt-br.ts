@@ -19,9 +19,7 @@ export const ptBR: Messages = {
     navLabel: 'Principal',
     why: 'Por que o Trama',
     docs: 'Documentação',
-    planned: ['Componentes', 'Sobre'],
     menu: 'Menu',
-    soon: 'em breve',
     languageLabel: 'Idioma',
     skip: 'Ir para o conteúdo',
   },
@@ -30,8 +28,6 @@ export const ptBR: Messages = {
     what: 'Um framework PHP para painéis administrativos. Parte do Filament e foi pensado para projetos corporativos, de vida longa, mantidos por vários times.',
     seeCode: 'Ver uma página em código',
     costs: 'O que custa',
-    status: 'O design vem primeiro. A primeira versão, a 0.1.0, já saiu.',
-    statusLink: 'Em que pé está',
     saveTitle: 'Um salvamento, do início ao fim',
     panel: 'Painel',
     api: 'API',
@@ -143,55 +139,33 @@ export const ptBR: Messages = {
         said: 'Se você tem um banco de dados e quer um CRUD para amanhã, o Filament é a melhor escolha.',
       },
       {
-        cost: 'Menos componentes no começo.',
-        said: 'Eles são portados conforme a necessidade. A página de componentes vai mostrar o estado de cada um.',
+        cost: 'Menos componentes que o Filament.',
+        said: 'Cada um é reescrito para o Trama, com view e dados próprios. Um controle que o Trama não tem, o projeto escreve como um campo ou um bloco seu.',
       },
       { cost: 'Prototipar é mais lento.', said: 'Não existe atalho de um model para uma tela.' },
     ],
   },
-  state: {
-    title: 'Em que pé está',
-    lead: 'O Trama está sendo construído com o design primeiro.',
-    notBuilt: 'O design está escrito. O framework está em construção, e hoje tem um painel com login contra uma API, menu, páginas protegidas e uma listagem de registros lidos de uma API.',
-    decisions: 'decisões registradas, cada uma com o que foi rejeitado e por quê',
-    designs: 'documentos de design, um para cada parte do framework',
-    counted: 'Contados em 1 de dezembro de 2026.',
-    noComponent:
-      'Nenhum componente foi revisado ainda, então nenhum está disponível para um projeto. A página de componentes vai mostrar o estado de cada um',
-    orderTitle: 'A ordem do trabalho',
-    orderText: 'Cada fatia atravessa todas as camadas e termina em uma tela que dá para abrir no navegador.',
-    // Mirrors: the steps of src/data/state.ts, one by one.
-    steps: {
-      '0': {
-        source: 'Foundation',
-        name: 'Fundação',
-        endsWith:
-          'O fork no repositório, compilando, com CI. A aplicação de demonstração rodando. A prova: um campo de texto, um select e uma tabela',
+  components: {
+    title: 'Componentes, escritos para o Trama',
+    lead: 'Um campo, uma coluna, um bloco ou uma ação tem no navegador a mesma cara e o mesmo comportamento que tem no Filament. O que muda é a parte em cima da qual o projeto é escrito.',
+    points: [
+      {
+        name: 'O visual e os scripts do Filament',
+        text: 'O Trama mantém os estilos e os scripts de navegador dos componentes do Filament. Um painel tem a cara de um painel Filament, e cada controle responde como o equivalente dele no Filament.',
       },
-      '1': {
-        source: 'List',
-        name: 'Listagem',
-        endsWith:
-          'Login contra a API de demonstração e uma página de listagem: `Source`, `ApiContract`, `Table`, paginação, filtros, estado vazio. Depois, o mesmo sobre duas APIs públicas',
+      {
+        name: 'Classe e view próprias',
+        text: 'Cada componente é uma classe do Trama com a sua própria view Blade. Ele é reescrito, não embrulhado, então não sobra Eloquent nem closure resolvida pelo nome da variável por baixo dele.',
       },
-      '2': {
-        source: 'Record',
-        name: 'Registro',
-        endsWith:
-          'Uma página de detalhe e uma de edição: exibição, formulário, envio, erros de validação, `NextStep`',
+      {
+        name: 'Um objeto tipado por view',
+        text: 'Uma view recebe um único objeto, somente leitura, e mais nada. Abrir a classe dele mostra tudo o que a view pode usar, e a análise estática aponta a view que usa algo que deixou de existir.',
       },
-      '3': {
-        source: 'Actions',
-        name: 'Ações',
-        endsWith: 'Ações de linha, de cabeçalho e em massa, modal, confirmação',
+      {
+        name: 'Substituível e aberto ao projeto',
+        text: 'Qualquer view pode ser substituída, no lugar onde é usada ou em uma classe do projeto. O projeto escreve os próprios campos e blocos do mesmo jeito que o Trama escreve os dele.',
       },
-      '4': { source: 'Reactivity', name: 'Reatividade', endsWith: 'Visibilidade, campos live, `onChange`' },
-      '5': {
-        source: 'Custom views',
-        name: 'Views customizadas',
-        endsWith: 'Campo customizado, bloco customizado, `ViewAction`',
-      },
-    },
+    ],
   },
   footer: {
     name: 'é, na tecelagem, o fio que atravessa o tear, por cima e por baixo dos fios fixos, e transforma tudo em tecido. O framework é esse fio entre um painel e as APIs que estão por trás dele.',

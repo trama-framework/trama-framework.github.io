@@ -14,13 +14,11 @@ export interface Messages {
   header: {
     homeLabel: string;
     navLabel: string;
-    /** The page that exists besides the home page, and the ones planned and not written yet. */
+    /** The page that exists besides the home page. */
     why: string;
     /** The link to the documentation, which is a site of its own. */
     docs: string;
-    planned: string[];
     menu: string;
-    soon: string;
     languageLabel: string;
     skip: string;
   };
@@ -29,8 +27,6 @@ export interface Messages {
     what: string;
     seeCode: string;
     costs: string;
-    status: string;
-    statusLink: string;
     saveTitle: string;
     panel: string;
     api: string;
@@ -70,23 +66,7 @@ export interface Messages {
   design: { title: string; lead: string; principles: { name: string; text: string }[] };
   who: { title: string; lead: string; kinds: string[]; builtTitle: string; built: Linked; underneath: string; compare: string };
   costs: { title: string; items: { cost: string; said: string }[] };
-  state: {
-    title: string;
-    lead: string;
-    notBuilt: string;
-    decisions: string;
-    designs: string;
-    counted: string;
-    noComponent: string;
-    orderTitle: string;
-    orderText: string;
-    /**
-     * Translations of the steps of src/data/state.ts, by number. `source` is the English
-     * name the translation mirrors: the build fails when it no longer matches the data.
-     * Null means the page shows the data as it is.
-     */
-    steps: Record<string, { source: string; name: string; endsWith: string }> | null;
-  };
+  components: { title: string; lead: string; points: { name: string; text: string }[] };
   footer: {
     name: string;
     pages: string;

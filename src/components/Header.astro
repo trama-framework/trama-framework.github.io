@@ -13,9 +13,6 @@ const { lang, page } = Astro.props;
 // The documentation is a site of its own, in the same two languages. The website only links to it.
 const documentationUrl = { en: 'https://trama-framework.github.io/docs/', 'pt-br': 'https://trama-framework.github.io/docs/pt-br/' }[lang];
 const t = messages[lang].header;
-
-// Pages that are planned and not written yet. They are shown, not linked.
-const planned = t.planned;
 ---
 
 <header class="site-header">
@@ -33,16 +30,6 @@ const planned = t.planned;
         <li>
           <a class="page" href={documentationUrl}>{t.docs}</a>
         </li>
-        {
-          planned.map((name) => (
-            <li>
-              <span class="planned" aria-disabled="true">
-                {name}
-                <small>{t.soon}</small>
-              </span>
-            </li>
-          ))
-        }
       </ul>
     </nav>
 
@@ -56,16 +43,6 @@ const planned = t.planned;
         <li>
           <a class="page" href={documentationUrl}>{t.docs}</a>
         </li>
-        {
-          planned.map((name) => (
-            <li>
-              <span class="planned" aria-disabled="true">
-                {name}
-                <small>{t.soon}</small>
-              </span>
-            </li>
-          ))
-        }
       </ul>
     </details>
 
@@ -211,27 +188,6 @@ const planned = t.planned;
 
   .menu li:first-child {
     border-top: 0;
-  }
-
-  .planned {
-    white-space: nowrap;
-    display: inline-flex;
-    align-items: baseline;
-    gap: 8px;
-    color: var(--trama-text-muted);
-    font-family: var(--trama-font-display);
-    font-size: 0.875rem;
-    font-weight: 500;
-    cursor: default;
-  }
-
-  .planned small {
-    padding: 1px 5px;
-    border: 1px solid var(--trama-line);
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
   }
 
   .languages ul {

@@ -17,10 +17,10 @@ export const whyPtBR: WhyMessages = {
   second:
     'A mudança se resume a uma coisa. Um painel Trama não tem outro caminho até os dados a não ser a API, então não dá para passar por fora das regras de negócio. Os outros pontos vêm do mesmo cuidado: o que uma tela faz está escrito onde dá para ler.',
   honest: {
-    title: 'Um design comparado com um produto',
+    title: 'De onde vêm os exemplos',
     text: [
-      'O Filament 5 existe e roda. O Trama está desenhado, e as primeiras peças estão em construção.',
-      'Todo exemplo do Trama nesta página vem do design dele, e a maior parte ainda não roda. Todo exemplo do Filament foi copiado do Filament v5.12.0 e tem o link para o arquivo de onde saiu.',
+      'Todo exemplo do Filament foi copiado do Filament v5.12.0 e tem o link para o arquivo de onde saiu.',
+      'Todo exemplo do Trama é código que um projeto escreve com o Trama. Quando a classe é longa, o exemplo vem marcado como trecho.',
     ],
   },
   reading: {
@@ -33,7 +33,7 @@ export const whyPtBR: WhyMessages = {
   index: { title: 'Os nove pontos', subject: 'Assunto', filament: 'No Filament', trama: 'No Trama' },
   labels: {
     filament: 'Filament 5',
-    trama: 'Trama, no design',
+    trama: 'Trama',
     matters: 'Por que isso importa em um projeto longo',
     otherWay: 'Outro caminho no Filament',
     cost: 'O que o jeito do Trama custa',
@@ -109,7 +109,7 @@ export const whyPtBR: WhyMessages = {
       ],
       otherWay:
         'O Filament tem páginas customizadas de resource: make:filament-page com --type=custom cria uma classe de página e uma view Blade, registradas em getPages(). A partir daí a tela é escrita como um componente Livewire.',
-      cost: 'Um CRUD simples exige quatro classes de página escritas à mão, e não há gerador no design.',
+      cost: 'Um CRUD simples exige quatro classes de página escritas à mão, e o Trama não tem gerador que as escreva.',
     },
     'next-step': {
       subject: 'Depois de uma ação',
@@ -160,7 +160,7 @@ export const whyPtBR: WhyMessages = {
       ],
       otherWay:
         'Só para cores, fonte e modo escuro, a configuração do painel do Filament já é um lugar só. O Filament também gera uma paleta inteira a partir de uma cor.',
-      cost: 'Uma escala de cor é escrita inteira, onze tons, porque o framework não gera esses tons. E as cores de estado (danger, warning, success, info) ainda não estão no design.',
+      cost: 'Uma escala de cor é escrita inteira, onze tons, porque o framework não gera esses tons. E as cores de estado (danger, warning, success, info) são fixas: um tema não tem método para elas.',
     },
     contract: {
       subject: 'APIs que não são suas',
