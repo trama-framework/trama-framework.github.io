@@ -4,25 +4,18 @@ import Tile from './Tile.astro';
 import Weft from './Weft.astro';
 import PageBlocks from './PageBlocks.astro';
 import SymbolStage from './SymbolStage.astro';
-import { messages, paths, type Lang } from '../i18n';
+import { messages as t, paths } from '../i18n';
 
-// The home page, in one language. The words are in src/i18n/.
-interface Props {
-  lang: Lang;
-}
-const { lang } = Astro.props;
-const t = messages[lang];
-
+// The home page. The words are in src/i18n/.
 const l = t.why.labels;
 ---
 
-<Base lang={lang}>
+<Base>
   <section class="hero">
     <SymbolStage />
     <div class="wrap hero-grid">
       <div class="statement">
-        <!-- The opening line stays in English in every language. -->
-        <h1 lang="en">Business logic first framework.</h1>
+        <h1>Business logic first framework.</h1>
         <p class="lead">{t.hero.lead}</p>
         <p class="what muted">{t.hero.what}</p>
         <div class="go">
@@ -160,7 +153,7 @@ const l = t.why.labels;
       </div>
     </div>
     <div class="wrap wide">
-      <PageBlocks lang={lang} />
+      <PageBlocks />
     </div>
     <div class="wrap">
       <p class="after-figure">{t.page.after}</p>
@@ -225,7 +218,7 @@ const l = t.why.labels;
           </p>
           <p>{t.who.underneath}</p>
           <p>
-            <a class="button" href={paths.why[lang]}>{t.who.compare}</a>
+            <a class="button" href={paths.why}>{t.who.compare}</a>
           </p>
         </div>
       </div>

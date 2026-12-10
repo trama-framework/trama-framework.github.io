@@ -1,12 +1,9 @@
 ---
 import { php } from '../lib/highlight';
 import { pageExample } from '../data/state';
-import { messages, type Lang } from '../i18n';
+import { messages } from '../i18n';
 
-interface Props {
-  lang: Lang;
-}
-const t = messages[Astro.props.lang].page;
+const t = messages.page;
 
 // The example is kept in src/data/page-example.php.
 const code = pageExample;

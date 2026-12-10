@@ -1,8 +1,7 @@
 import type { Messages } from './types';
 
-// The English of the site.
+// The words of the site.
 export const en: Messages = {
-  htmlLang: 'en',
   meta: {
     title: 'Trama: business logic first framework',
     description:
@@ -14,7 +13,6 @@ export const en: Messages = {
     why: 'Why Trama',
     docs: 'Docs',
     menu: 'Menu',
-    languageLabel: 'Language',
     skip: 'Skip to the content',
   },
   hero: {

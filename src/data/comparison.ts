@@ -1,4 +1,4 @@
-// The code of the comparison on the "Why Trama" page. Code is the same in every language.
+// The code of the comparison on the "Why Trama" page.
 //
 // Filament side: copied from Filament v5.12.0.
 // Every example names the file it was copied from, in the Filament repository at that tag,

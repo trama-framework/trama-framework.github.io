@@ -40,20 +40,17 @@ What a version has is said by the documentation, https://trama-framework.github.
 
 `src/data/state.ts` holds the code example of the home page.
 
-## Languages
+## Pages and words
 
-English is the default, at `/`. Brazilian Portuguese is at `/pt-br/`. "Why Trama" is at `/why-trama/` and `/pt-br/por-que-o-trama/`.
+The site is in English. The home page is at `/`, and "Why Trama" at `/why-trama/`.
 
 | File | Holds |
 |---|---|
-| `src/i18n/en.ts` | The English of the site |
-| `src/i18n/pt-br.ts` | The Brazilian Portuguese. It mirrors the English, and is revised by hand when the English changes |
-| `src/components/Home.astro` | The home page, the same for both languages |
-| `src/i18n/why.en.ts`, `src/i18n/why.pt-br.ts` | The words of the "Why Trama" page |
-| `src/components/Why.astro` | The "Why Trama" page, the same for both languages |
+| `src/i18n/en.ts` | The words of the site |
+| `src/components/Home.astro` | The home page |
+| `src/i18n/why.en.ts` | The words of the "Why Trama" page |
+| `src/components/Why.astro` | The "Why Trama" page |
 | `src/data/comparison.ts` | The code of both sides of the comparison, with the file each Filament example was copied from |
-
-The opening line, "Business logic first framework.", stays in English in both. Code is never translated.
 
 ## Motion
 

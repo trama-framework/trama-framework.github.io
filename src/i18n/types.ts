@@ -1,5 +1,3 @@
-export type Lang = 'en' | 'pt-br';
-
 /** A sentence with one link inside it. */
 export interface Linked {
   before: string;
@@ -8,8 +6,6 @@ export interface Linked {
 }
 
 export interface Messages {
-  /** The value of the lang attribute of the page. */
-  htmlLang: string;
   meta: { title: string; description: string };
   header: {
     homeLabel: string;
@@ -19,7 +15,6 @@ export interface Messages {
     /** The link to the documentation, which is a site of its own. */
     docs: string;
     menu: string;
-    languageLabel: string;
     skip: string;
   };
   hero: {

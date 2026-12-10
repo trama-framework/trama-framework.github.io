@@ -2,22 +2,21 @@
 import lockupDark from '../../brand/logo/lockup.svg?raw';
 import lockupLight from '../../brand/logo/lockup-on-light.svg?raw';
 
-import { homePath, languages, messages, paths, type Lang, type PageId } from '../i18n';
+import { messages, paths, type PageId } from '../i18n';
 
 interface Props {
-  lang: Lang;
   page: PageId;
 }
-const { lang, page } = Astro.props;
+const { page } = Astro.props;
 
-// The documentation is a site of its own, in the same two languages. The website only links to it.
-const documentationUrl = { en: 'https://trama-framework.github.io/docs/', 'pt-br': 'https://trama-framework.github.io/docs/pt-br/' }[lang];
-const t = messages[lang].header;
+// The documentation is a site of its own. The website only links to it.
+const documentationUrl = 'https://trama-framework.github.io/docs/';
+const t = messages.header;
 ---
 
 <header class="site-header">
   <div class="wrap bar">
-    <a class="logo" href={homePath[lang]} aria-label={t.homeLabel}>
+    <a class="logo" href={paths.home} aria-label={t.homeLabel}>
       <span class="on-dark" set:html={lockupDark} />
       <span class="on-light" set:html={lockupLight} />
     </a>
@@ -25,7 +24,7 @@ const t = messages[lang].header;
     <nav class="nav" aria-label={t.navLabel}>
       <ul>
         <li>
-          <a class="page" href={paths.why[lang]} aria-current={page === 'why' ? 'page' : undefined}>{t.why}</a>
+          <a class="page" href={paths.why} aria-current={page === 'why' ? 'page' : undefined}>{t.why}</a>
         </li>
         <li>
           <a class="page" href={documentationUrl}>{t.docs}</a>
@@ -38,33 +37,13 @@ const t = messages[lang].header;
       <summary>{t.menu}</summary>
       <ul>
         <li>
-          <a class="page" href={paths.why[lang]} aria-current={page === 'why' ? 'page' : undefined}>{t.why}</a>
+          <a class="page" href={paths.why} aria-current={page === 'why' ? 'page' : undefined}>{t.why}</a>
         </li>
         <li>
           <a class="page" href={documentationUrl}>{t.docs}</a>
         </li>
       </ul>
     </details>
-
-    <nav class="languages" aria-label={t.languageLabel}>
-      <ul>
-        {
-          languages.map((item) => (
-            <li>
-              <a
-                href={paths[page][item.lang]}
-                hreflang={item.htmlLang}
-                lang={item.htmlLang}
-                title={item.name}
-                aria-current={item.lang === lang ? 'true' : undefined}
-              >
-                {item.short}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
   </div>
 </header>
 
@@ -190,42 +169,6 @@ const t = messages[lang].header;
     border-top: 0;
   }
 
-  .languages ul {
-    display: flex;
-  }
-
-  .languages a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 40px;
-    min-height: 40px;
-    padding: 0 10px;
-    border: 1px solid var(--trama-line);
-    color: var(--trama-text-muted);
-    font-family: var(--trama-font-display);
-    font-size: 0.8125rem;
-    font-weight: 700;
-    text-decoration: none;
-    background: transparent;
-  }
-
-  .languages li + li a {
-    border-left: 0;
-  }
-
-  .languages a:hover {
-    color: var(--trama-text);
-    background: transparent;
-  }
-
-  /* The current language: a filled cell, which reads the same in both themes. */
-  .languages a[aria-current='true'] {
-    background: var(--trama-text);
-    border-color: var(--trama-text);
-    color: var(--trama-bg);
-  }
-
   @media (max-width: 399px) {
     .bar {
       gap: 8px;
@@ -233,11 +176,6 @@ const t = messages[lang].header;
 
     .logo :global(svg) {
       height: 26px;
-    }
-
-    .languages a {
-      min-width: 36px;
-      padding: 0 8px;
     }
   }
 

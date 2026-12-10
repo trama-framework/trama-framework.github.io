@@ -7,34 +7,26 @@ import textFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.w
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
-import { languages, messages, paths, type Lang, type PageId } from '../i18n';
+import { messages as t, type PageId } from '../i18n';
 
 interface Props {
-  lang: Lang;
-  /** Which page this is. It gives the address of the same page in the other language. */
+  /** Which page this is. The header marks it as the current one. */
   page?: PageId;
   /** The title and the description, when they are not the ones of the home page. */
   meta?: { title: string; description: string };
 }
-const { lang, page = 'home' } = Astro.props;
-const t = messages[lang];
+const { page = 'home' } = Astro.props;
 const { title, description } = Astro.props.meta ?? t.meta;
-
-// Addresses of the same page in each language. They are absolute once the site has an address
-// (the `site` option of astro.config.mjs), and paths until then.
-const address = (path: string) => (Astro.site ? new URL(path, Astro.site).href : path);
 ---
 
 <!doctype html>
-<html lang={t.htmlLang} data-theme="dark">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="noindex, nofollow" />
-    {languages.map((item) => <link rel="alternate" hreflang={item.htmlLang} href={address(paths[page][item.lang])} />)}
-    <link rel="alternate" hreflang="x-default" href={address(paths[page].en)} />
     <link rel="icon" type="image/svg+xml" href={favicon} />
     <link rel="preload" as="font" type="font/woff2" href={monoFont} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={textFont} crossorigin />
@@ -60,10 +52,10 @@ const address = (path: string) => (Astro.site ? new URL(path, Astro.site).href :
   </head>
   <body>
     <a class="skip" href="#main">{t.header.skip}</a>
-    <Header lang={lang} page={page} />
+    <Header page={page} />
     <main id="main">
       <slot />
     </main>
-    <Footer lang={lang} />
+    <Footer />
   </body>
 </html>

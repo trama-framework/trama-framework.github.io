@@ -2,14 +2,10 @@
 import lockupDark from '../../brand/logo/lockup.svg?raw';
 import lockupLight from '../../brand/logo/lockup-on-light.svg?raw';
 
-import { homePath, messages, paths, type Lang } from '../i18n';
+import { messages, paths } from '../i18n';
 
-interface Props {
-  lang: Lang;
-}
-const { lang } = Astro.props;
-const t = messages[lang].footer;
-const { why } = messages[lang].header;
+const t = messages.footer;
+const { why } = messages.header;
 ---
 
 <footer class="site-footer">
@@ -27,8 +23,8 @@ const { why } = messages[lang].header;
     <div>
       <h2 class="label">{t.pages}</h2>
       <ul class="pages">
-        <li><a href={homePath[lang]}>{t.home}</a></li>
-        <li><a href={paths.why[lang]}>{why}</a></li>
+        <li><a href={paths.home}>{t.home}</a></li>
+        <li><a href={paths.why}>{why}</a></li>
       </ul>
     </div>
 

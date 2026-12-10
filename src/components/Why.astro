@@ -2,26 +2,21 @@
 import Base from '../layouts/Base.astro';
 import Tile from './Tile.astro';
 import Example from './Example.astro';
-import { homePath, messages, whyMessages, type Lang } from '../i18n';
+import { messages, paths, whyMessages as t } from '../i18n';
 import { rows } from '../data/comparison';
 
-// The "Why Trama" page, in one language. The words are in src/i18n/why.*.ts and the code of
+// The "Why Trama" page. The words are in src/i18n/why.en.ts and the code of
 // both sides, with its references, in src/data/comparison.ts.
-interface Props {
-  lang: Lang;
-}
-const { lang } = Astro.props;
-const t = whyMessages[lang];
-const scroll = messages[lang].page.scrollHint;
+const scroll = messages.page.scrollHint;
 
 const points = rows.map((row, index) => {
   const text = t.rows[row.id];
-  if (!text) throw new Error(`The point "${row.id}" has no text for "${lang}". Revise src/i18n/.`);
+  if (!text) throw new Error(`The point "${row.id}" has no text. Revise src/i18n/why.en.ts.`);
   return { ...row, text, number: index + 1 };
 });
 ---
 
-<Base lang={lang} page="why" meta={t.meta}>
+<Base page="why" meta={t.meta}>
   <section class="opening">
     <div class="wrap opening-grid">
       <div>
@@ -156,7 +151,7 @@ const points = rows.map((row, index) => {
       <h2>{t.closing.title}</h2>
       {t.closing.text.map((paragraph) => <p>{paragraph}</p>)}
       <p>
-        <a class="button" href={`${homePath[lang]}#costs`}>{t.closing.link}</a>
+        <a class="button" href={`${paths.home}#costs`}>{t.closing.link}</a>
       </p>
     </div>
   </section>
